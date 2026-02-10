@@ -1,0 +1,161 @@
+/* Add your CSS here */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Noto Sans', 'Helvetica', sans-serif;
+}
+
+body {
+  background-color: #e5e9eb;
+}
+/* HERO SECTION: */ 
+
+header {
+  background: linear-gradient(to right, #00a0e9, #02599d);
+  text-align: center;
+  padding: 3.5em 1.5em 3.5em;
+  margin-bottom: 2em;
+}
+
+header img {
+  width: 18%;
+  max-width: 300px;
+  height: auto;
+  margin: 0 auto 1.5em;
+}
+
+header h1 {
+  color: white;
+  font-size: 2em;
+  margin-bottom: 0.5em;
+}
+
+header p {
+  color: #e8f4f8;
+  font-size: 1.05em;
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* CARDS */ 
+#timeline {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5em;
+  margin-bottom: 1em;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2em;
+  flex-wrap: nowrap;
+  scroll-snap-type: x mandatory; /* snap cards horizontally when scrolling */
+}
+
+.card {
+  /* Flexbox: */ 
+  min-width: 300px;
+  max-width: 350px;
+  flex: 0 0 auto;
+
+  /* Actual Card */
+  background-color: #f5f7fa;
+  padding: 1.5em;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  position: relative; /* allows paragraph to position inside */
+  transition: background-color 0.3s; /* smooth background change on hover */
+  scroll-snap-align: center; /* snap cards to center when scrolling */
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1em;
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+
+.card h2 {
+  color: #0325bb;
+  font-size: 2.05em;
+  margin-bottom: 0.5em;
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+
+.card h3 {
+  font-size: 1.4em;
+  margin-bottom: 1em;
+
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+
+.card p {
+  position: absolute; /* floats on top, doesn't take up space */
+  top: 1.5em; /* position at top of card */
+  left: 1.5em; /* align with card padding */
+  right: 1.5em; /* align with card padding */
+  color: white; /* white text on dark blue background */
+  font-size: 1.2em;
+  opacity: 0; /* hidden by default */
+  transition: opacity 0.3s;
+}
+
+.card:hover {
+  background-color: #012e5c; /* dark blue background on hover */
+}
+
+.card:hover p {
+  opacity: 1; /* show text on hover */
+}
+
+.card:hover img, .card:hover h3, .card:hover h2 {
+  opacity: 0.2; /* dim other elements on hover */
+}
+
+/* Mobile responsiveness */ 
+@media (max-width: 768px) {
+  .card {
+    min-width: 90vw; /* 90% of screen width on mobile */
+    max-width: 90vw;
+    flex: 0 0 90vw;
+    margin: 0 auto; /* centering */
+  }
+
+  #timeline {
+    flex-direction: column; /* stack cards vertically */
+    overflow-x: visible; /* remove horizontal scroll */
+  }
+
+  .card p {
+    color: #000000;
+    opacity: 1;
+    position: static;
+    margin-top: 1em;
+  }
+
+    /* Don't dim elements on mobile */
+  .card:hover img, .card:hover h3, .card:hover h2 {
+    opacity: 1; /* keep full opacity on mobile */
+  }
+
+  .card:hover {
+    background-color: #f5f7fa; /* keep original background on mobile */
+  }
+
+  
+}
+
+/* Scroll advice */ 
+footer {
+  text-align: center;
+  margin-top: 2em;
+  font-size: 0.9em;
+  font-weight: bold;
+}
+
