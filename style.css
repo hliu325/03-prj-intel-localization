@@ -9,6 +9,15 @@
 body {
   background-color: #e5e9eb;
 }
+
+/* Text alignment based on language direction */
+html[dir="ltr"] body {
+  text-align: left;
+}
+
+html[dir="rtl"] body {
+  text-align: right;
+}
 /* HERO SECTION: */ 
 
 header {
@@ -16,6 +25,15 @@ header {
   text-align: center;
   padding: 3.5em 1.5em 3.5em;
   margin-bottom: 2em;
+}
+
+/* Space items inside the header for readability */
+header div {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
 }
 
 header img {
@@ -28,7 +46,8 @@ header img {
 header h1 {
   color: white;
   font-size: 2em;
-  margin-bottom: 0.5em;
+  margin-bottom: 0.25em;
+  line-height: 1.2;
 }
 
 header p {
@@ -39,12 +58,64 @@ header p {
   line-height: 1.6;
 }
 
+/* Global Highlights section spacing (RTL-safe) */
+.highlight-section {
+  padding-inline: 2rem; /* space away from screen edges */
+}
+
+/* Icon spacing in the highlights section */
+.highlight-section h3 i {
+  margin-inline-end: 0.5rem; /* RTL-safe space after icon */
+}
+
+/* Styled Learn More links */
+.learn-more {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.4rem 0.9rem;
+  background-color: #02599d;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.learn-more:hover {
+  background-color: #014a86;
+}
+
+/* Clear focus styles for keyboard users */
+.learn-more:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: 2px;
+}
+
+/* Footer link hover for clarity */
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Accordion button spacing - separate text from arrow */
+.accordion-button {
+  padding-inline-end: 2rem; /* extra space on the right for arrow */
+}
+
+.accordion-button::after {
+  margin-inline-start: 10px; /* small space between text and arrow */
+}
+
 /* CARDS */ 
 #timeline {
   display: flex;
   flex-direction: row;
   gap: 1.5em;
   margin-bottom: 1em;
+
+  direction: ltr; /* keep chronological order left-to-right */
 
   overflow-x: auto;
   overflow-y: hidden;
@@ -104,6 +175,9 @@ header p {
   font-size: 1.2em;
   opacity: 0; /* hidden by default */
   transition: opacity 0.3s;
+  line-height: 1.6;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .card:hover {
@@ -148,6 +222,10 @@ header p {
     background-color: #f5f7fa; /* keep original background on mobile */
   }
 
+  footer p {
+    font-size: 0.8em;
+    margin-bottom: 20px;
+  }
   
 }
 
